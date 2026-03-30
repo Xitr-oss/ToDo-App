@@ -64,14 +64,7 @@ export class TodoList {
   toggleTodoComplete(todo: Todo) {
     this.updatingTodoId.set(todo.id);
 
-    // Keep existing title/description and only flip completion value.
-    const updateData = {
-      title: todo.title,
-      description: todo.description ?? '',
-      isCompleted: !todo.isCompleted,
-    };
-
-    this.todoService.update(todo.id, updateData).subscribe({
+    this.todoService.toggleStatus(todo.id, !todo.isCompleted).subscribe({
       next: (updatedTodo: Todo) => {
         this.todos.set(
           this.todos().map((todoItem) =>

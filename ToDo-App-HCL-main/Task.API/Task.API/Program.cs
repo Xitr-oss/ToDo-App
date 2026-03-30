@@ -32,13 +32,6 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Initialize database and create tables if they don't exist
-using (var scope = app.Services.CreateScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<Task.API.Models.ToDoDbContext>();
-    dbContext.Database.EnsureCreated();
-}
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

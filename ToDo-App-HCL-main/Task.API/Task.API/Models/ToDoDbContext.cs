@@ -18,8 +18,9 @@ public partial class ToDoDbContext : DbContext
     public virtual DbSet<Todo> Todos { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseMySQL("server=localhost;port=3306;database=ToDoDb;user=root;password=hcltech123;");
+    {
+        // Connection is configured via dependency injection in Program.cs.
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

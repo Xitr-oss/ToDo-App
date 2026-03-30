@@ -58,6 +58,17 @@ namespace Task.API.Services
             return MapTodoToDto(todo);
         }
 
+        public async Task<TodoDto?> UpdateStatusAsync(int id, UpdateTodoStatusDto dto)
+        {
+            var todo = await _taskRepository.GetByIdAsync(id);
+            if (todo == null) return null;
+
+            todo.IsCompleted = dto.IsCompleted;
+            await _taskRepository.UpdateAsync(todo);
+
+            return MapTodoToDto(todo);
+        }
+
         public async Task<bool> DeleteAsync(int id)
         {
             return await _taskRepository.DeleteAsync(id);

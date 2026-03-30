@@ -27,6 +27,10 @@ export class TodoService {
     return this.http.put<Todo>(`${this.apiUrl}/${id}`, todoData);
   }
 
+  toggleStatus(id: number, isCompleted: boolean) {
+    return this.http.patch<Todo>(`${this.apiUrl}/${id}/status`, { isCompleted });
+  }
+
   delete(id: number) {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }

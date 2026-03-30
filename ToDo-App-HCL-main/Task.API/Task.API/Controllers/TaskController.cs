@@ -49,6 +49,15 @@ namespace Task.API.Controllers
             return Ok(result);
         }
 
+        [HttpPatch("{id}/status")]
+        public async Task<IActionResult> UpdateStatus(int id, UpdateTodoStatusDto dto)
+        {
+            var result = await _taskService.UpdateStatusAsync(id, dto);
+            if (result == null) return NotFound();
+
+            return Ok(result);
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

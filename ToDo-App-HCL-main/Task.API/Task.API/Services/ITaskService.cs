@@ -9,6 +9,7 @@ namespace Task.API.Services
         Task<TodoDto?> GetByIdAsync(int id);
         Task<TodoDto> CreateAsync(CreateTodoDto dto);
         Task<TodoDto?> UpdateAsync(int id, UpdateTodoDto dto);
+        Task<TodoDto?> UpdateStatusAsync(int id, UpdateTodoStatusDto dto);
         Task<bool> DeleteAsync(int id);
     }
 }
