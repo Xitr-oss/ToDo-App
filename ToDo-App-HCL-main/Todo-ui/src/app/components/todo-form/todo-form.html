@@ -1,0 +1,69 @@
+<section class="card shadow-sm border-0 todo-form-container h-100">
+  <div class="card-body p-3 p-md-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 mb-0">Add New Task</h2>
+      <button type="button" class="btn btn-outline-secondary" (click)="goToList()">Back to List</button>
+    </div>
+
+    <form [formGroup]="todoForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          placeholder="Enter task title"
+          class="form-control form-control-lg"
+        />
+        @if (getTitleErrorMessage(); as titleError) {
+          <div class="form-text text-danger">{{ titleError }}</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter task description (optional)"
+          class="form-control"
+          rows="3"
+        ></textarea>
+      </div>
+
+      @if (successMessage()) {
+        <div class="alert alert-success py-2 mb-3" role="alert">
+          {{ successMessage() }}
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger py-2 mb-3" role="alert">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div class="d-grid d-sm-flex gap-2">
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg flex-grow-1"
+          [disabled]="todoForm.invalid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <span>Creating...</span>
+          } @else {
+            <span>Add Task</span>
+          }
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-lg px-4"
+          (click)="resetForm()"
+          [disabled]="isSubmitting()"
+        >
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

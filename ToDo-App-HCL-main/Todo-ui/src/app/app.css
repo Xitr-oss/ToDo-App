@@ -1,0 +1,15 @@
+.app-shell {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 28px 14px 40px;
+}
+
+.app-title {
+	margin: 0 0 16px;
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	font-weight: 700;
+}
+
+.app-stack {
+	min-height: 280px;
+}

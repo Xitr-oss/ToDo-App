@@ -1,0 +1,107 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+	/* Bootstrap theme overrides */
+	--bs-primary: #2563eb;
+	--bs-primary-rgb: 37, 99, 235;
+	--bs-success: #16a34a;
+	--bs-success-rgb: 22, 163, 74;
+	--bs-danger: #dc2626;
+	--bs-danger-rgb: 220, 38, 38;
+	--bs-warning: #f59e0b;
+	--bs-warning-rgb: 245, 158, 11;
+	--bs-secondary: #475569;
+	--bs-secondary-rgb: 71, 85, 105;
+	--bs-body-color: #111827;
+	--bs-body-color-rgb: 17, 24, 39;
+	--bs-body-bg: #eef2f7;
+	--bs-body-bg-rgb: 238, 242, 247;
+	--bs-border-color: #e5e7eb;
+	--bs-border-radius: 0.75rem;
+	--bs-border-radius-sm: 0.625rem;
+	--bs-border-radius-lg: 1rem;
+	--bs-focus-ring-color: rgba(37, 99, 235, 0.25);
+	--bs-box-shadow-sm: 0 6px 16px rgba(15, 23, 42, 0.08);
+	--bs-box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+	/* App atmosphere */
+	--bg: #eef2f7;
+	--text: #111827;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(950px 520px at 100% -10%, #dbeafe 0%, transparent 72%),
+		radial-gradient(900px 500px at -15% 0%, #dcfce7 0%, transparent 66%),
+		var(--bg);
+}
+
+button,
+input,
+textarea {
+	font: inherit;
+}
+
+.card {
+	backdrop-filter: blur(4px);
+	border: 1px solid rgba(229, 231, 235, 0.9) !important;
+}
+
+.card-body {
+	padding: 1rem 1rem 0.95rem;
+}
+
+.form-control,
+.form-select {
+	border-radius: 0.7rem;
+	padding-top: 0.56rem;
+	padding-bottom: 0.56rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+	box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.15);
+}
+
+.btn {
+	border-radius: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.1px;
+}
+
+.btn-sm {
+	border-radius: 0.6rem;
+}
+
+.badge {
+	font-weight: 600;
+	letter-spacing: 0.15px;
+}
+
+.list-group-item {
+	transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.list-group-item:hover {
+	transform: translateY(-1px);
+	border-color: #d1d5db;
+	box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.alert {
+	border: 0;
+	border-radius: 0.7rem;
+}
+
+@media (max-width: 576px) {
+	.card-body {
+		padding: 0.85rem;
+	}
+}

@@ -1,0 +1,33 @@
+<main class="app-shell">
+	<h1 class="app-title">{{ title() }}</h1>
+
+	<nav class="d-flex gap-2 mb-3">
+		<a
+			class="btn btn-outline-primary"
+			routerLink="/tasks"
+			routerLinkActive="active"
+			[routerLinkActiveOptions]="{ exact: true }"
+		>
+			Task List
+		</a>
+		<a
+			class="btn btn-outline-primary"
+			routerLink="/tasks/create"
+			routerLinkActive="active"
+		>
+			Create Task
+		</a>
+		<a
+			class="btn btn-outline-secondary"
+			href="https://localhost:7268/TasksMvc"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			View Razor Page
+		</a>
+	</nav>
+
+	<section class="app-stack">
+		<router-outlet></router-outlet>
+	</section>
+</main>

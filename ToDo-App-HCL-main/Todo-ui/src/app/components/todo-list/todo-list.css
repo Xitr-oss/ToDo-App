@@ -1,0 +1,8 @@
+.todo-list-container {
+  border-radius: 14px;
+}
+
+.completed .todo-title {
+  text-decoration: line-through;
+  color: #6c757d;
+}
